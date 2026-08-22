@@ -1,0 +1,18 @@
+{
+  "name": "inkwell",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack MERN Blog Application — Priyanshu Agarwal (28240156)",
+  "packageManager": "pnpm@12.18.0",
+  "scripts": {
+    "dev:backend": "pnpm --filter inkwell-backend dev",
+    "dev:frontend": "pnpm --filter inkwell-frontend dev",
+    "start:backend": "pnpm --filter inkwell-backend start",
+    "build:frontend": "pnpm --filter inkwell-frontend build",
+    "install:all": "pnpm install",
+    "seed": "pnpm --filter inkwell-backend seed",
+    "test:api": "pnpm --filter inkwell-backend test:api"
+  },
+  "author": "Priyanshu Agarwal (28240156)",
+  "license": "ISC"
+}
