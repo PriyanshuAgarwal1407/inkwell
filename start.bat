@@ -1,5 +1,5 @@
 @echo off
-setlocal EnableExtensions EnableDelayedExpansion
+setlocal EnableExtensions
 title Inkwell Blog App
 cd /d "%~dp0"
 
@@ -17,6 +17,20 @@ echo   Inkwell — Full-Stack Blog App
 echo   Priyanshu Agarwal (28240156)
 echo  ========================================
 echo.
+
+if not exist "%ROOT%\backend\package.json" (
+  echo  [ERROR] Backend project files are missing.
+  echo.
+  pause
+  exit /b 1
+)
+
+if not exist "%ROOT%\frontend\package.json" (
+  echo  [ERROR] Frontend project files are missing.
+  echo.
+  pause
+  exit /b 1
+)
 
 where node >nul 2>&1
 if errorlevel 1 (
@@ -45,6 +59,11 @@ if not exist "%ROOT%\backend\.env" (
   if exist "%ROOT%\backend\.env.example" (
     echo  [WARN] backend\.env missing — copying from .env.example
     copy /y "%ROOT%\backend\.env.example" "%ROOT%\backend\.env" >nul
+    if errorlevel 1 (
+      echo  [ERROR] Could not create backend\.env.
+      pause
+      exit /b 1
+    )
     echo         Edit backend\.env and set MONGO_URI + JWT_SECRET.
   ) else (
     echo  [ERROR] backend\.env is missing.
@@ -57,10 +76,15 @@ if not exist "%ROOT%\frontend\.env" (
   if exist "%ROOT%\frontend\.env.example" (
     echo  [INFO] frontend\.env missing — copying from .env.example
     copy /y "%ROOT%\frontend\.env.example" "%ROOT%\frontend\.env" >nul
+    if errorlevel 1 (
+      echo  [ERROR] Could not create frontend\.env.
+      pause
+      exit /b 1
+    )
   )
 )
 
-if not exist "%ROOT%\node_modules\" (
+if not exist "%ROOT%\node_modules\.pnpm\" (
   echo  [SETUP] Installing workspace dependencies with pnpm...
   call pnpm install
   if errorlevel 1 (
